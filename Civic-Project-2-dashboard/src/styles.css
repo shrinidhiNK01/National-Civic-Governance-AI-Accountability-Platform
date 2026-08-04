@@ -1,0 +1,194 @@
+
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+@theme inline {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Status / department token colors */
+  --color-pending:    oklch(0.78 0.18 75);
+  --color-in-progress: oklch(0.72 0.18 235);
+  --color-resolved:   oklch(0.72 0.2 155);
+  --color-rejected:   oklch(0.65 0.22 27);
+
+  --color-chart-1: oklch(0.65 0.22 255);
+  --color-chart-2: oklch(0.72 0.2 155);
+  --color-chart-3: oklch(0.78 0.18 75);
+  --color-chart-4: oklch(0.65 0.22 27);
+  --color-chart-5: oklch(0.72 0.26 280);
+
+  --shadow-card: 0 1px 3px oklch(0 0 0 / 0.4), 0 4px 12px oklch(0 0 0 / 0.3);
+  --shadow-glow: 0 0 30px oklch(0.78 0.18 75 / 0.3);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.5rem;
+
+  /* GitHub dark style */
+  --background: oklch(0.1 0.008 250);
+  --foreground: oklch(0.93 0.01 250);
+
+  --card: oklch(0.14 0.01 250);
+  --card-foreground: oklch(0.93 0.01 250);
+  --popover: oklch(0.16 0.01 250 / 0.98);
+  --popover-foreground: oklch(0.93 0.01 250);
+
+  /* Amber primary for govt */
+  --primary: oklch(0.78 0.18 75);
+  --primary-foreground: oklch(0.1 0.008 250);
+
+  --secondary: oklch(0.18 0.01 250);
+  --secondary-foreground: oklch(0.85 0.01 250);
+  --muted: oklch(0.16 0.01 250);
+  --muted-foreground: oklch(0.55 0.02 250);
+  --accent: oklch(0.2 0.02 255 / 0.6);
+  --accent-foreground: oklch(0.93 0.01 250);
+
+  --destructive: oklch(0.65 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.06);
+  --ring: oklch(0.78 0.18 75 / 0.4);
+}
+
+@layer base {
+  * { border-color: var(--color-border); box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(ellipse 100% 50% at 50% -5%, oklch(0.78 0.18 75 / 0.05), transparent),
+      linear-gradient(oklch(1 0 0 / 0.015) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(1 0 0 / 0.015) 1px, transparent 1px);
+    background-size: auto, 40px 40px, 40px 40px;
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  code, kbd, pre { font-family: var(--font-mono); }
+}
+
+@layer utilities {
+  /* The grid background */
+  .bg-grid {
+    min-height: 100vh;
+  }
+
+  /* Glass panel */
+  .glass {
+    background: oklch(1 0 0 / 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid oklch(1 0 0 / 0.08);
+  }
+
+  /* Dept colors */
+  .dept-water { background: oklch(0.55 0.18 230 / 0.2); color: oklch(0.78 0.2 235); border: 1px solid oklch(0.55 0.18 230 / 0.3); }
+  .dept-roads { background: oklch(0.55 0.16 60 / 0.2); color: oklch(0.82 0.18 65); border: 1px solid oklch(0.55 0.16 60 / 0.3); }
+  .dept-forest { background: oklch(0.5 0.2 145 / 0.2); color: oklch(0.78 0.22 150); border: 1px solid oklch(0.5 0.2 145 / 0.3); }
+  .dept-electricity { background: oklch(0.6 0.22 90 / 0.2); color: oklch(0.85 0.2 92); border: 1px solid oklch(0.6 0.22 90 / 0.3); }
+  .dept-sanitation { background: oklch(0.55 0.16 25 / 0.2); color: oklch(0.78 0.18 28); border: 1px solid oklch(0.55 0.16 25 / 0.3); }
+  .dept-land { background: oklch(0.5 0.14 40 / 0.2); color: oklch(0.75 0.16 42); border: 1px solid oklch(0.5 0.14 40 / 0.3); }
+  .dept-drainage { background: oklch(0.55 0.18 200 / 0.2); color: oklch(0.78 0.2 205); border: 1px solid oklch(0.55 0.18 200 / 0.3); }
+
+  /* Priority indicators */
+  .priority-1 { color: oklch(0.65 0.25 27); }
+  .priority-2 { color: oklch(0.78 0.18 75); }
+  .priority-3 { color: oklch(0.72 0.18 235); }
+
+  /* Efficiency score colors */
+  .eff-high { color: oklch(0.72 0.2 155); }
+  .eff-mid { color: oklch(0.78 0.18 75); }
+  .eff-low { color: oklch(0.65 0.22 27); }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, oklch(0.78 0.18 75), oklch(0.85 0.2 92));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Amber glow button */
+  .btn-amber {
+    background: linear-gradient(135deg, oklch(0.78 0.18 75), oklch(0.72 0.16 65));
+    box-shadow: 0 0 20px oklch(0.78 0.18 75 / 0.3);
+    color: oklch(0.1 0.008 250);
+    font-weight: 600;
+  }
+
+  .btn-amber:hover {
+    box-shadow: 0 0 30px oklch(0.78 0.18 75 / 0.5);
+  }
+}
+
+/* Kanban column */
+.kanban-col {
+  min-height: 200px;
+  transition: background 0.2s;
+}
+
+.kanban-col.drag-over {
+  background: oklch(0.78 0.18 75 / 0.05);
+}
+
+/* Efficiency meter */
+@keyframes fill-bar {
+  from { width: 0%; }
+  to { width: var(--pct); }
+}
+
+.eff-bar {
+  animation: fill-bar 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Pulse dot */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
+
+.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+/* Slide in */
+@keyframes slide-in {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide-in { animation: slide-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }

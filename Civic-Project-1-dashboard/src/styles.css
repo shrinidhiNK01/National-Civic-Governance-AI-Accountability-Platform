@@ -1,0 +1,281 @@
+
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── Google Fonts ─────────────────────────────────── */
+@theme inline {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 16px);
+  --radius-full: 9999px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-status-pending: var(--status-pending);
+  --color-status-pending-foreground: var(--status-pending-foreground);
+  --color-status-progress: var(--status-progress);
+  --color-status-progress-foreground: var(--status-progress-foreground);
+  --color-status-resolved: var(--status-resolved);
+  --color-status-resolved-foreground: var(--status-resolved-foreground);
+  --color-status-rejected: var(--status-rejected);
+  --color-status-rejected-foreground: var(--status-rejected-foreground);
+
+  --color-electric: var(--electric);
+  --color-neon: var(--neon);
+  --color-glow: var(--glow);
+
+  --shadow-fab: 0 0 40px -8px color-mix(in oklab, var(--primary) 70%, transparent),
+    0 12px 30px -8px color-mix(in oklab, var(--primary) 40%, transparent);
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 32px -16px oklch(0 0 0 / 0.5);
+  --shadow-glow: 0 0 60px -20px color-mix(in oklab, var(--primary) 80%, transparent);
+  --shadow-neon: 0 0 20px color-mix(in oklab, var(--electric) 60%, transparent);
+}
+
+/* ── Dark Theme (Default) ─────────────────────────── */
+:root {
+  color-scheme: dark;
+  --radius: 1rem;
+
+  /* Deep navy background */
+  --background: oklch(0.085 0.015 250);
+  --foreground: oklch(0.96 0.01 250);
+
+  /* Glass card */
+  --card: oklch(0.12 0.018 250 / 0.7);
+  --card-foreground: oklch(0.96 0.01 250);
+  --popover: oklch(0.13 0.02 250 / 0.95);
+  --popover-foreground: oklch(0.96 0.01 250);
+
+  /* Electric Blue primary */
+  --primary: oklch(0.65 0.22 255);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.16 0.02 250 / 0.8);
+  --secondary-foreground: oklch(0.85 0.02 250);
+  --muted: oklch(0.14 0.015 250 / 0.6);
+  --muted-foreground: oklch(0.55 0.02 250);
+  --accent: oklch(0.18 0.04 280 / 0.8);
+  --accent-foreground: oklch(0.96 0.01 250);
+
+  --destructive: oklch(0.65 0.25 27);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.07);
+  --ring: oklch(0.65 0.22 255 / 0.5);
+
+  /* Special accent colors */
+  --electric: oklch(0.72 0.26 270);
+  --neon: oklch(0.82 0.24 155);
+  --glow: oklch(0.65 0.22 255);
+
+  /* Status colors */
+  --status-pending: oklch(0.78 0.18 75 / 0.2);
+  --status-pending-foreground: oklch(0.85 0.2 80);
+  --status-progress: oklch(0.72 0.18 235 / 0.2);
+  --status-progress-foreground: oklch(0.78 0.2 250);
+  --status-resolved: oklch(0.72 0.2 155 / 0.2);
+  --status-resolved-foreground: oklch(0.78 0.22 155);
+  --status-rejected: oklch(0.65 0.22 27 / 0.2);
+  --status-rejected-foreground: oklch(0.78 0.22 30);
+}
+
+/* ── Base Styles ─────────────────────────────────── */
+@layer base {
+  * {
+    border-color: var(--color-border);
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -10%, oklch(0.65 0.22 255 / 0.12), transparent),
+      radial-gradient(ellipse 50% 40% at 80% 80%, oklch(0.72 0.26 280 / 0.06), transparent);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ── Glass Morphism Utilities ────────────────────── */
+@layer utilities {
+  .glass {
+    background: oklch(1 0 0 / 0.04);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid oklch(1 0 0 / 0.08);
+  }
+
+  .glass-strong {
+    background: oklch(0.12 0.02 250 / 0.85);
+    backdrop-filter: blur(40px) saturate(200%);
+    border: 1px solid oklch(1 0 0 / 0.12);
+  }
+
+  .neon-border {
+    border: 1px solid oklch(0.65 0.22 255 / 0.4);
+    box-shadow: 0 0 20px oklch(0.65 0.22 255 / 0.15), inset 0 0 20px oklch(0.65 0.22 255 / 0.05);
+  }
+
+  .neon-text {
+    color: oklch(0.72 0.26 270);
+    text-shadow: 0 0 20px oklch(0.72 0.26 270 / 0.8), 0 0 40px oklch(0.72 0.26 270 / 0.4);
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 40px oklch(0.65 0.22 255 / 0.4), 0 0 80px oklch(0.65 0.22 255 / 0.15);
+  }
+
+  .perspective-card {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+
+  /* Snap scroll feed */
+  .snap-feed {
+    height: 100dvh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .snap-item {
+    scroll-snap-align: start;
+    height: 100dvh;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, oklch(0.72 0.26 270), oklch(0.78 0.22 155));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Pulse animation for live indicators */
+  .pulse-live {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Category badge grid */
+  .dept-water { background: oklch(0.55 0.18 230 / 0.25); color: oklch(0.78 0.2 235); }
+  .dept-roads { background: oklch(0.55 0.16 60 / 0.25); color: oklch(0.78 0.18 65); }
+  .dept-forest { background: oklch(0.5 0.2 145 / 0.25); color: oklch(0.75 0.22 150); }
+  .dept-electricity { background: oklch(0.58 0.22 90 / 0.25); color: oklch(0.82 0.2 92); }
+  .dept-sanitation { background: oklch(0.55 0.16 25 / 0.25); color: oklch(0.75 0.18 28); }
+  .dept-land { background: oklch(0.5 0.14 40 / 0.25); color: oklch(0.72 0.16 42); }
+  .dept-drainage { background: oklch(0.55 0.18 200 / 0.25); color: oklch(0.75 0.2 205); }
+}
+
+/* ── Animations ──────────────────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px oklch(0.65 0.22 255 / 0.4); }
+  50% { box-shadow: 0 0 30px oklch(0.65 0.22 255 / 0.8), 0 0 60px oklch(0.65 0.22 255 / 0.3); }
+}
+
+@keyframes float-up {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100px); opacity: 0; }
+}
+
+@keyframes slide-in-bottom {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-float-up { animation: float-up 1s ease-out forwards; }
+.animate-slide-in { animation: slide-in-bottom 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.animate-spin-slow { animation: spin-slow 8s linear infinite; }
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(1 0 0 / 0.04) 0%,
+    oklch(1 0 0 / 0.12) 50%,
+    oklch(1 0 0 / 0.04) 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 1.5s linear infinite;
+}
+
+/* ── Bottom Nav ──────────────────────────────────── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  z-index: 50;
+  padding: 0 1rem 0.5rem;
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+}
+
+/* ── Feed Card ───────────────────────────────────── */
+.feed-card {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+}
+
+.feed-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    oklch(0 0 0 / 0) 40%,
+    oklch(0 0 0 / 0.85) 100%
+  );
+}

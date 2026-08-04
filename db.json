@@ -1,0 +1,140 @@
+{
+  "profiles": [
+    {
+      "id": "kulkarnishrinidhi0001@gmail.com",
+      "display_name": "kulkarnishrinidhi0001",
+      "avatar_url": "https://api.dicebear.com/7.x/bottts/svg?seed=kulkarnishrinidhi0001@gmail.com",
+      "created_at": "2026-06-07T21:25:57.383Z",
+      "area": "Central Zone",
+      "is_banned": false,
+      "ban_reason": null,
+      "ban_until": null,
+      "total_reports": 0,
+      "resolved_reports": 0,
+      "bio": "Joined CivicPulse"
+    },
+    {
+      "id": "testuser@civic.org",
+      "display_name": "testuser",
+      "avatar_url": "https://api.dicebear.com/7.x/bottts/svg?seed=testuser@civic.org",
+      "created_at": "2026-06-08T02:50:24.663Z",
+      "area": "Central Zone",
+      "is_banned": false,
+      "ban_reason": null,
+      "ban_until": null,
+      "total_reports": 1,
+      "resolved_reports": 0,
+      "bio": "Joined CivicPulse"
+    },
+    {
+      "id": "abdhipatel18@gmail.com",
+      "display_name": "Abdhi",
+      "avatar_url": "https://api.dicebear.com/7.x/bottts/svg?seed=abdhipatel18@gmail.com",
+      "created_at": "2026-06-09T10:57:22.578Z",
+      "area": "Central Zone",
+      "is_banned": false,
+      "ban_reason": null,
+      "ban_until": null,
+      "total_reports": 0,
+      "resolved_reports": 0,
+      "bio": "Joined CivicPulse"
+    }
+  ],
+  "reports": [
+    {
+      "id": "8zaa7qiwfddoq7r9x93iz",
+      "user_id": "citizen2@civic.org",
+      "created_at": "2026-06-07T20:37:34.727Z",
+      "updated_at": "2026-06-07T20:48:53.061Z",
+      "title": "Massive Pothole on Main Street",
+      "description": "A deep pothole is causing heavy traffic congestion and tire damage on Main Street.",
+      "category": "pothole",
+      "status": "resolved",
+      "latitude": null,
+      "longitude": null,
+      "location_label": "",
+      "image_url": null,
+      "video_url": null,
+      "address": "",
+      "likes_count": 0,
+      "comments_count": 0,
+      "ai_department": "roads",
+      "ai_analysis_text": "AI Analysis: Automatically classified under roads.",
+      "ai_priority": 3,
+      "ai_content_safe": true,
+      "department": "roads",
+      "resolution_notes": "🤖 AI Verification Report: AI verification completed. Resolution matches expectations.",
+      "resolution_media_urls": [
+        "http://localhost:5000/uploads/1780865328505-3.webp"
+      ],
+      "resolved_at": "2026-06-07T20:48:53.054Z",
+      "govt_efficiency_score": 80,
+      "resolution_sent_at": "2026-06-07T20:48:53.054Z"
+    },
+    {
+      "id": "vd3avieag7jvyqt9adrcpo",
+      "user_id": "testuser@civic.org",
+      "created_at": "2026-06-08T02:55:58.254Z",
+      "updated_at": "2026-06-08T02:55:58.254Z",
+      "title": "Test Pothole on Secondary Street",
+      "description": "A medium pothole near the crossing",
+      "category": "road",
+      "status": "pending",
+      "latitude": null,
+      "longitude": null,
+      "location_label": "",
+      "image_url": null,
+      "video_url": null,
+      "address": "",
+      "likes_count": 0,
+      "comments_count": 1,
+      "ai_department": "roads",
+      "ai_analysis_text": "AI Analysis: Automatically classified under roads.",
+      "ai_priority": 3,
+      "ai_content_safe": true,
+      "department": "roads",
+      "resolution_notes": null,
+      "resolution_media_urls": [],
+      "resolved_at": null,
+      "govt_efficiency_score": null
+    }
+  ],
+  "report_likes": [],
+  "report_comments": [
+    {
+      "id": "ccwk8f1",
+      "report_id": "oxxdk8wk1vqe12qmdj0wa7",
+      "user_id": "kulkarnishrinidhi0001@gmail.com",
+      "user_name": "kulkarnishrinidhi0001",
+      "text": "ya we too",
+      "created_at": "2026-06-07T21:17:06.960Z"
+    },
+    {
+      "id": "6o8rlbd",
+      "report_id": "oxxdk8wk1vqe12qmdj0wa7",
+      "user_id": "kulkarnishrinidhi0001@gmail.com",
+      "user_name": "kulkarnishrinidhi0001",
+      "text": "pleasae do it fast",
+      "created_at": "2026-06-07T21:17:17.789Z"
+    },
+    {
+      "id": "d8lxilh",
+      "report_id": "vd3avieag7jvyqt9adrcpo",
+      "user_id": "government",
+      "user_name": "Gov Official",
+      "text": "<img src=x onerror=\"alert(1)\">",
+      "created_at": "2026-06-08T03:58:14.884Z"
+    },
+    {
+      "id": "89s8hub",
+      "report_id": "8n3mumoj4jqcmqc9vzb1k4",
+      "user_id": "kulkarnishrinidhi0001@gmail.com",
+      "user_name": "kulkarnishrinidhi0001",
+      "text": "very great problem",
+      "created_at": "2026-06-09T10:59:07.928Z"
+    }
+  ],
+  "settings": {
+    "gemini_api_key": ""
+  }
+}

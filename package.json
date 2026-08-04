@@ -1,0 +1,11 @@
+{
+  "name": "civic-project-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "backend": "node server.js",
+    "dashboard1": "npm run dev --prefix Civic-Project-1-dashboard",
+    "dashboard2": "npm run dev --prefix Civic-Project-2-dashboard",
+    "dev": "npx concurrently -n \"backend,citizen-app,gov-app\" -c \"blue,green,yellow\" \"node server.js\" \"npm run dev --prefix Civic-Project-1-dashboard\" \"npm run dev --prefix Civic-Project-2-dashboard\""
+  }
+}
